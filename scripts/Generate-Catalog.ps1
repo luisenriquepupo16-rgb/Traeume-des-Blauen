@@ -129,8 +129,13 @@ foreach ($folder in $appFolders) {
 
     $usage = Get-MarkdownSection -Body $body -Heading "Uso"
 
-    # Fecha de ultima modificacion del APK
-    $updatedAtApp = $apkFile.LastWriteTimeUtc.ToString("yyyy-MM-dd")
+    # Fecha del ultimo commit que toco el APK. La fecha del archivo no sirve:
+    # en GitHub Actions es la del momento en que se descarga el repositorio.
+    $updatedAtApp = git log -1 --format=%cs -- "$AppsDir/$appId/$($apkFile.Name)" 2>$null
+    if ([string]::IsNullOrWhiteSpace($updatedAtApp)) {
+        # APK aun sin commit (ejecucion local)
+        $updatedAtApp = $apkFile.LastWriteTimeUtc.ToString("yyyy-MM-dd")
+    }
 
     # Construir objeto
     $appObj = [ordered]@{
