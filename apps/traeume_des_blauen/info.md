@@ -1,7 +1,7 @@
 ---
 name: Träume des Blauen
-version: 1.1.1
-version_code: 9
+version: 1.2.6
+version_code: 19
 package: com.traeume.blauen
 category: Catálogo
 min_android: 8.0
@@ -44,7 +44,7 @@ Aplicación oficial del catálogo Träume des Blauen. Permite explorar, buscar y
 - ✅ Catálogo completo con todas las apps publicadas
 - ✅ Búsqueda por nombre, descripción o tecnologías
 - ✅ Filtros por categoría
-- ✅ Tabs "Todas" y "Nuevas"
+- ✅ Pestañas "Todas" y "Nuevas" (lo publicado o actualizado en los últimos 30 días)
 - ✅ Modo offline con caché local
 - ✅ Actualización automática del contenido
 - ✅ Descarga e instalación de APKs integrada
@@ -67,6 +67,14 @@ Aplicación oficial del catálogo Träume des Blauen. Permite explorar, buscar y
 - Las comprobaciones periódicas se hacen con WorkManager (cada 12 horas).
 - El borrador del cuestionario se persiste en DataStore.
 - La app tiene dos secciones principales: Mostrador (catálogo) y Forja (encargos).
+
+## Novedades de la versión 1.2.6
+
+- Mejor accesibilidad con TalkBack en catálogo, formulario, ajustes, ayuda y Alijo.
+- Descargas más seguras, con verificación del archivo antes de instalar.
+- Botones Abrir y Actualizar corregidos en Android 11 o superior.
+- El Alijo muestra el nombre de cada aplicación.
+- Condiciones de la Forja más claras.
 
 ## Novedades de la versión 1.1.0
 
