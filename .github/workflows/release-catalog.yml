@@ -122,7 +122,7 @@ jobs:
             $prompt = @(
               "Eres un asistente que escribe notas de release profesionales para una aplicación Android llamada `"$appName`"."
               ""
-              "A continuación se muestran los mensajes de commit (en bruto) entre la versión anterior y la nueva versión $version:"
+              "A continuación se muestran los mensajes de commit (en bruto) entre la versión anterior y la nueva versión ${version}:"
               ""
               "$commitText"
               ""
