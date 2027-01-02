@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "thesis": {
+    "title": "Tesis: reconocimiento de billetes cubanos",
+    "description": "Aplicación móvil para personas con discapacidad visual. Reconoce billetes mediante visión artificial y comunica el resultado con audio.",
+    "status": "En desarrollo activo."
+  },
+  "experience": [
+    "Estudiante de último año de Ingeniería Informática.",
+    "Programación competitiva, principalmente en C++, y participación en el ICPC.",
+    "Android con Kotlin y Jetpack Compose.",
+    "Automatización con GitHub Actions.",
+    "Python, C++ y Java; nociones de Django y Go.",
+    "Inglés B1 certificado."
+  ]
+}

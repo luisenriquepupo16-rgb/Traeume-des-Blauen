@@ -203,7 +203,7 @@ def generar_cv_es(datos, apps, opensource):
 
     edu = datos.get("educacion", {})
     add_seccion(pdf, "Educación")
-    add_texto(pdf, f"{texto(edu.get('carrera'))} — {texto(edu.get('universidad'))}")
+    add_texto(pdf, texto(edu.get('carrera')))
     add_texto(pdf, f"{texto(edu.get('año'))}. Tesis en desarrollo.")
 
     add_seccion(pdf, "Habilidades técnicas")

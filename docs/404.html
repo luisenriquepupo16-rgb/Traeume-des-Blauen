@@ -12,14 +12,16 @@
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-    <span class="theme-icon">🌙</span>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro. Modo actual: claro">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
     <span class="theme-label">Modo oscuro</span>
 </button>
 
-<main class="internal-content" style="display: flex; align-items: center; justify-content: center; min-height: 80vh;">
+<main id="contenido" tabindex="-1" class="internal-content" style="display: flex; align-items: center; justify-content: center; min-height: 80vh;">
     <div style="text-align: center; max-width: 500px; padding: 40px 20px;">
-        <p style="font-size: 6rem; line-height: 1; margin-bottom: 20px;">🌲🌫️🌲</p>
+        <p style="font-size: 6rem; line-height: 1; margin-bottom: 20px;" aria-hidden="true">🌲🌫️🌲</p>
         <h1 style="font-size: 3rem; color: var(--blue); font-weight: 800; margin-bottom: 16px;">404</h1>
         <h2 style="font-size: 1.5rem; color: var(--wood-dark); margin-bottom: 24px;">Te has adentrado demasiado en el bosque</h2>
         <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6;">

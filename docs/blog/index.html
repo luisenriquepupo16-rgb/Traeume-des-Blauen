@@ -12,8 +12,10 @@
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-    <span class="theme-icon">🌙</span>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro. Modo actual: claro">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
     <span class="theme-label">Modo oscuro</span>
 </button>
 
@@ -30,7 +32,7 @@
     <p class="tagline">Notas técnicas sobre lo que construyo y aprendo</p>
 </header>
 
-<main class="internal-content">
+<main id="contenido" tabindex="-1" class="internal-content">
     <p class="internal-intro" id="blogIntro">Notas sobre desarrollo Android, automatización, decisiones técnicas, y aprendizajes. Sin pretensiones de tutorial, solo documentación honesta.</p>
     <div id="blogListContainer" class="blog-list-full">
         <p class="loading-message">Cargando entradas…</p>

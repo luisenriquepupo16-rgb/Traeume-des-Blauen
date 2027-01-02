@@ -12,8 +12,10 @@
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-    <span class="theme-icon">🌙</span>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro. Modo actual: claro">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
     <span class="theme-label">Modo oscuro</span>
 </button>
 
@@ -30,7 +32,7 @@
     <p class="tagline">Proyectos de código abierto en los que he participado</p>
 </header>
 
-<main class="internal-content">
+<main id="contenido" tabindex="-1" class="internal-content">
     <p class="internal-intro" id="opensourceIntro">He contribuido a proyectos de código abierto reconocidos en el ecosistema Python.</p>
     <div id="opensourceContainer" class="opensource-grid-page">
         <p class="loading-message">Cargando contribuciones…</p>

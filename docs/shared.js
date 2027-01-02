@@ -43,10 +43,12 @@ function initTheme() {
             document.documentElement.setAttribute("data-theme", "dark");
             icon.textContent = "☀️";
             label.textContent = "Modo claro";
+            toggle.setAttribute("aria-label", "Cambiar a modo claro. Modo actual: oscuro");
         } else {
             document.documentElement.removeAttribute("data-theme");
             icon.textContent = "🌙";
             label.textContent = "Modo oscuro";
+            toggle.setAttribute("aria-label", "Cambiar a modo oscuro. Modo actual: claro");
         }
     }
 

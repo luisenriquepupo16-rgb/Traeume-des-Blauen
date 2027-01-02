@@ -86,10 +86,12 @@ function initTheme() {
             document.documentElement.setAttribute("data-theme", "dark");
             icon.textContent = "☀️";
             label.textContent = "Modo claro";
+            toggle.setAttribute("aria-label", "Cambiar a modo claro. Modo actual: oscuro");
         } else {
             document.documentElement.removeAttribute("data-theme");
             icon.textContent = "🌙";
             label.textContent = "Modo oscuro";
+            toggle.setAttribute("aria-label", "Cambiar a modo oscuro. Modo actual: claro");
         }
     }
 
@@ -120,9 +122,9 @@ function initClock() {
                 second: '2-digit',
                 hour12: false
             });
-            el.textContent = `🇨🇺 ${formatter.format(now)} (Cuba)`;
+            el.innerHTML = `<span aria-hidden="true">🇨🇺</span> ${formatter.format(now)} (Cuba)`;
         } catch (e) {
-            el.textContent = "🇨🇺 Hora no disponible";
+            el.textContent = "Hora de Cuba no disponible";
         }
     }
 
@@ -140,19 +142,55 @@ function initCoffee() {
 
     if (!btn || !modal || !close) return;
 
-    btn.addEventListener("click", () => {
-        modal.classList.add("coffee-modal-open");
-    });
+    // Mientras la ventana está abierta, el resto de la página queda inactivo
+    function setBackgroundInert(value) {
+        Array.from(document.body.children)
+            .filter(el => el !== modal && el.tagName !== "SCRIPT")
+            .forEach(el => { el.inert = value; });
+    }
 
-    close.addEventListener("click", () => {
+    function openModal() {
+        modal.classList.add("coffee-modal-open");
+        setBackgroundInert(true);
+        close.focus();
+    }
+
+    function closeModal() {
         modal.classList.remove("coffee-modal-open");
-    });
+        setBackgroundInert(false);
+        btn.focus();
+    }
+
+    btn.addEventListener("click", openModal);
+    close.addEventListener("click", closeModal);
 
     modal.addEventListener("click", (e) => {
-        if (e.target === modal) {
-            modal.classList.remove("coffee-modal-open");
-        }
+        if (e.target === modal) closeModal();
     });
+
+    modal.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+    });
+}
+
+// ================================================================
+// 5b. SECCIÓN ACTUAL EN LA NAVEGACIÓN
+// ================================================================
+function initCurrentSection() {
+    const links = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
+
+    function mark() {
+        links.forEach(link => {
+            if (link.getAttribute("href") === location.hash) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    window.addEventListener("hashchange", mark);
+    mark();
 }
 
 // ================================================================
@@ -198,11 +236,11 @@ function renderProjects(apps, downloads) {
             : "";
 
         const dedicationHtml = app.dedication
-            ? `<div class="dedication">💙 ${escapeHtml(app.dedication)}</div>`
+            ? `<div class="dedication"><span aria-hidden="true">💙</span> <span class="sr-only">Dedicatoria:</span> ${escapeHtml(app.dedication)}</div>`
             : "";
 
         const downloadsHtml = hasDownloads
-            ? `<span class="downloads-badge">📥 ${formatNumber(downloadsCount)}</span>`
+            ? `<span class="downloads-badge"><span aria-hidden="true">📥</span> <span class="sr-only">Descargas:</span> ${formatNumber(downloadsCount)}</span>`
             : "";
 
         return `
@@ -212,8 +250,8 @@ function renderProjects(apps, downloads) {
                 <p class="description">${escapeHtml(app.description)}</p>
                 ${dedicationHtml}
                 <div class="meta">
-                    <span>📦 ${formatSize(app.apk?.size_bytes)}</span>
-                    <span>📅 ${escapeHtml(app.updated_at)}</span>
+                    <span><span aria-hidden="true">📦</span> <span class="sr-only">Tamaño:</span> ${formatSize(app.apk?.size_bytes)}</span>
+                    <span><span aria-hidden="true">📅</span> <span class="sr-only">Actualizado:</span> ${escapeHtml(app.updated_at)}</span>
                     ${downloadsHtml}
                 </div>
                 <a href="${escapeHtml(app.apk?.url || '#')}"
@@ -221,7 +259,7 @@ function renderProjects(apps, downloads) {
                    rel="noopener"
                    class="btn-primary"
                    style="text-align:center; padding:10px; font-size:0.9rem; margin-top:8px;">
-                    📥 Descargar
+                    <span aria-hidden="true">📥</span> Descargar <span class="sr-only">${escapeHtml(app.name)}</span>
                 </a>
             </article>
         `;
@@ -432,6 +470,9 @@ const Chat = {
             e.preventDefault();
             this.send();
         });
+        this.els.panel.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") this.close();
+        });
     },
 
     toggle() { this.isOpen ? this.close() : this.open(); },
@@ -439,17 +480,16 @@ const Chat = {
     open() {
         this.isOpen = true;
         this.els.panel.classList.add("chat-open");
-        this.els.panel.setAttribute("aria-hidden", "false");
         this.els.bubble.classList.add("chat-bubble-hidden");
-        setTimeout(() => this.els.input.focus(), 100);
+        this.els.input.focus();
         this.scrollToBottom();
     },
 
     close() {
         this.isOpen = false;
         this.els.panel.classList.remove("chat-open");
-        this.els.panel.setAttribute("aria-hidden", "true");
         this.els.bubble.classList.remove("chat-bubble-hidden");
+        this.els.bubble.focus();
     },
 
     clear() {
@@ -463,6 +503,7 @@ const Chat = {
         localStorage.setItem(CHAT_CONV_ID_KEY, this.conversationId);
         this.saveHistory();
         this.renderMessages();
+        this.els.input.focus();
     },
 
     renderMessages() {
@@ -495,7 +536,8 @@ const Chat = {
             <div class="chat-msg chat-msg-bot chat-msg-typing" id="chatTyping">
                 <img src="assets/logo_header.png" alt="" class="chat-msg-avatar">
                 <div class="chat-msg-text">
-                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    <span class="sr-only">El asistente está escribiendo</span>
+                    <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
                 </div>
             </div>
         `;
@@ -620,7 +662,7 @@ const Chat = {
     finishWaiting() {
         this.isWaiting = false;
         this.els.send.disabled = false;
-        this.els.input.focus();
+        if (this.isOpen) this.els.input.focus();
     }
 };
 
@@ -631,6 +673,7 @@ async function init() {
     initTheme();
     initClock();
     initCoffee();
+    initCurrentSection();
     document.getElementById("year").textContent = new Date().getFullYear();
     Chat.init();
 
@@ -654,7 +697,7 @@ async function init() {
 
     if (!catalog) {
         document.getElementById("projectsGrid").innerHTML =
-            `<p class="error-message">⚠️ No se pudieron cargar los proyectos. Intenta recargar la página.</p>`;
+            `<p class="error-message"><span aria-hidden="true">⚠️</span> No se pudieron cargar los proyectos. Intenta recargar la página.</p>`;
     } else {
         renderProjects(catalog.apps || [], downloads);
     }

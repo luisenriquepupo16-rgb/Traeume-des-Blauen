@@ -1313,3 +1313,70 @@ button:focus-visible {
         font-size: 1.4rem;
     }
 }
+
+/* ===== Accesibilidad ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: var(--blue);
+    color: var(--surface);
+    border-radius: var(--radius);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+main:focus {
+    outline: none;
+}
+
+.main-nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Lo cerrado no debe ser accesible para teclado ni lector de pantalla */
+.chat-panel {
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.chat-panel.chat-open {
+    visibility: visible;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+.coffee-modal {
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.coffee-modal.coffee-modal-open {
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0s;
+}
+
+.chat-bubble {
+    transition-property: opacity, transform, background-color, box-shadow;
+}
+
+.chat-bubble.chat-bubble-hidden {
+    visibility: hidden;
+}

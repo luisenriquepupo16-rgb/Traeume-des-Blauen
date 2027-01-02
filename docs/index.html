@@ -21,9 +21,11 @@
 </head>
 <body>
 
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
 <!-- Botón de tema -->
-<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-    <span class="theme-icon">🌙</span>
+<button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro. Modo actual: claro">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
     <span class="theme-label">Modo oscuro</span>
 </button>
 
@@ -34,14 +36,14 @@
         <div class="header-text">
             <h1>Dreamer</h1>
             <p class="subtitle">Träume des Blauen</p>
-            <p class="tagline">Desarrollador Android autodidacta desde Cuba</p>
+            <p class="tagline">Estudiante de Ingeniería Informática y desarrollador Android en Cuba</p>
             <div style="margin-top: 16px;">
                 <a href="https://github.com/luisenriquepupo16-rgb/Traeume-des-Blauen/releases/download/cv-es/cv.es.pdf"
                    class="btn-primary"
                    download
                    rel="noopener"
                    aria-label="Descargar CV en PDF">
-                    📄 Descargar CV (PDF)
+                    <span aria-hidden="true">📄</span> Descargar CV (PDF)
                 </a>
             </div>
         </div>
@@ -59,7 +61,7 @@
     <a href="#contacto">Contacto</a>
 </nav>
 
-<main>
+<main id="contenido" tabindex="-1">
 
     <!-- ===== Sección: Sobre mí (estática) ===== -->
     <section id="sobre-mi" class="section">
@@ -72,12 +74,16 @@
             <p>Cuando no estoy programando, estudio y aprendo sobre nuevas tecnologías y frameworks. <em>Träume des Blauen</em> es el nombre de mi proyecto personal, donde publico todas las aplicaciones que desarrollo.</p>
 
             <h3>Formación y experiencia</h3>
-            <ul class="experience-list">
-                <li>Programación competitiva desde los 14 años, principalmente en C++.</li>
-                <li>Participación en eventos nacionales de programación.</li>
-                <li>Participación en el ICPC (International Collegiate Programming Contest).</li>
-                <li>Conocimientos básicos de Java, Python, Django y Go.</li>
-            </ul>
+            <ul class="experience-list" id="experienceList"></ul>
+        </div>
+    </section>
+
+    <!-- ===== Sección: Tesis (dinámica, content/profile.json) ===== -->
+    <section id="tesis" class="section" hidden>
+        <h2 id="thesisTitle"></h2>
+        <div class="about-content">
+            <p id="thesisDescription"></p>
+            <p><strong id="thesisStatus"></strong></p>
         </div>
     </section>
 
@@ -201,19 +207,19 @@
 
         <div class="contact-grid">
             <a href="https://wa.me/5354935996" target="_blank" rel="noopener" class="contact-card">
-                <span class="contact-icon">💬</span>
+                <span class="contact-icon" aria-hidden="true">💬</span>
                 <span class="contact-label">WhatsApp</span>
                 <span class="contact-value">+53 54935996</span>
             </a>
 
             <a href="mailto:luisenriquepupo16@gmail.com" class="contact-card">
-                <span class="contact-icon">✉️</span>
+                <span class="contact-icon" aria-hidden="true">✉️</span>
                 <span class="contact-label">Email</span>
                 <span class="contact-value">luisenriquepupo16@gmail.com</span>
             </a>
 
             <a href="https://github.com/luisenriquepupo16-rgb" target="_blank" rel="noopener" class="contact-card">
-                <span class="contact-icon">🐙</span>
+                <span class="contact-icon" aria-hidden="true">🐙</span>
                 <span class="contact-label">GitHub</span>
                 <span class="contact-value">@luisenriquepupo16-rgb</span>
             </a>
@@ -222,25 +228,25 @@
         <h3 class="coming-soon-title">Próximamente</h3>
         <div class="contact-grid coming-soon">
             <div class="contact-card disabled">
-                <span class="contact-icon">🎮</span>
+                <span class="contact-icon" aria-hidden="true">🎮</span>
                 <span class="contact-label">Discord</span>
                 <span class="contact-value">Próximamente</span>
             </div>
 
             <div class="contact-card disabled">
-                <span class="contact-icon">📘</span>
+                <span class="contact-icon" aria-hidden="true">📘</span>
                 <span class="contact-label">Facebook</span>
                 <span class="contact-value">Próximamente</span>
             </div>
 
             <div class="contact-card disabled">
-                <span class="contact-icon">📷</span>
+                <span class="contact-icon" aria-hidden="true">📷</span>
                 <span class="contact-label">Instagram</span>
                 <span class="contact-value">Próximamente</span>
             </div>
 
             <div class="contact-card disabled">
-                <span class="contact-icon">📨</span>
+                <span class="contact-icon" aria-hidden="true">📨</span>
                 <span class="contact-label">Telegram</span>
                 <span class="contact-value">Próximamente</span>
             </div>
@@ -253,7 +259,7 @@
 <footer class="main-footer">
     <p>Dreamer · Träume des Blauen · Cuba · <span id="year"></span></p>
     <p style="margin-top: 8px; font-size: 0.85rem; font-family: var(--font-mono);">
-        <span id="havana-clock">🇨🇺 --:--:--</span>
+        <span id="havana-clock"><span aria-hidden="true">🇨🇺</span> --:--:--</span>
     </p>
     <p class="footer-tagline">Aplicaciones sencillas, útiles y hechas con claridad.</p>
 </footer>
@@ -261,9 +267,9 @@
 <!-- ============================================================ -->
 <!-- MODAL DEL CAFÉ (Broma / CTA)                                 -->
 <!-- ============================================================ -->
-<div class="coffee-modal" id="coffeeModal">
+<div class="coffee-modal" id="coffeeModal" role="dialog" aria-modal="true" aria-labelledby="coffeeTitle">
     <div class="coffee-modal-content">
-        <h3>☕ Gracias, pero...</h3>
+        <h3 id="coffeeTitle"><span aria-hidden="true">☕</span> Gracias, pero...</h3>
         <p>Lo que de verdad necesito no es un café, es un trabajo. Si te ha gustado lo que haces aquí, échale un ojo a mi CV o escríbeme. Prometo no morder.</p>
         <a href="https://github.com/luisenriquepupo16-rgb/Traeume-des-Blauen/releases/download/cv-es/cv.es.pdf" target="_blank" rel="noopener" class="btn-primary" style="margin-bottom: 12px; display: inline-block;">Descargar CV</a>
         <br>
@@ -273,7 +279,7 @@
 
 <!-- Botón flotante del café -->
 <button class="coffee-bubble" id="coffeeBubble" aria-label="Invítame a un café">
-    <span>☕</span>
+    <span aria-hidden="true">☕</span>
 </button>
 
 <!-- ============================================================ -->
@@ -281,10 +287,10 @@
 <!-- ============================================================ -->
 
 <button class="chat-bubble" id="chatBubble" aria-label="Abrir chat">
-    <span class="chat-bubble-icon">💬</span>
+    <span class="chat-bubble-icon" aria-hidden="true">💬</span>
 </button>
 
-<div class="chat-panel" id="chatPanel" aria-hidden="true">
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asistente de Träume des Blauen">
     <header class="chat-header">
         <div class="chat-header-title">
             <img src="assets/logo_header.png" alt="" class="chat-header-avatar">
@@ -294,8 +300,8 @@
             </div>
         </div>
         <div class="chat-header-actions">
-            <button class="chat-action" id="chatClear" aria-label="Limpiar conversación" title="Limpiar conversación">🗑️</button>
-            <button class="chat-action" id="chatClose" aria-label="Cerrar chat" title="Cerrar chat">✕</button>
+            <button class="chat-action" id="chatClear" aria-label="Limpiar conversación" title="Limpiar conversación"><span aria-hidden="true">🗑️</span></button>
+            <button class="chat-action" id="chatClose" aria-label="Cerrar chat" title="Cerrar chat"><span aria-hidden="true">✕</span></button>
         </div>
     </header>
 
@@ -311,10 +317,11 @@
             maxlength="500"
             aria-label="Escribe tu pregunta"
         >
-        <button type="submit" class="chat-send" id="chatSend" aria-label="Enviar">➤</button>
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Enviar"><span aria-hidden="true">➤</span></button>
     </form>
 </div>
 
 <script src="app.js"></script>
+<script src="profile.js"></script>
 </body>
 </html>

@@ -7,13 +7,13 @@
     {
       "id": "fastapi_users",
       "project": "FastAPI-Users",
-      "detail": "PR #1564 — Fusionado",
+      "detail": "Corrección fusionada",
       "description": "Corrección en el proyecto FastAPI-Users, revisada y fusionada por el mantenedor principal del proyecto."
     },
     {
       "id": "pydantic",
       "project": "Pydantic",
-      "detail": "PR #12953 — Fusionado",
+      "detail": "Corrección fusionada",
       "description": "Corrección en el proyecto Pydantic, revisada y fusionada por un mantenedor activo. Pydantic es una de las librerías de validación de datos más usadas del ecosistema Python."
     }
   ],

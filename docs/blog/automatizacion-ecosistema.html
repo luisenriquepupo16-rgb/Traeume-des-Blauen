@@ -12,8 +12,10 @@
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-    <span class="theme-icon">🌙</span>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro. Modo actual: claro">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
     <span class="theme-label">Modo oscuro</span>
 </button>
 
@@ -22,6 +24,7 @@
     <a href="index.html">Blog</a>
 </nav>
 
+<main id="contenido" tabindex="-1">
 <article class="article">
 
     <header class="article-header">
@@ -137,6 +140,7 @@
     </div>
 
 </article>
+</main>
 
 <nav class="article-nav">
     <a href="portafolio-sin-romper-app.html">← Entrada anterior</a>
