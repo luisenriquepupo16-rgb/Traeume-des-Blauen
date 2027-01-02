@@ -4,7 +4,8 @@
 import json
 import os
 import sys
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from fpdf import FPDF
@@ -21,7 +22,7 @@ FOTO_PATH = OUTPUT_DIR / "perfil.jpg"
 FONT_REGULAR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
-FECHA_HOY = date.today().strftime("%d/%m/%Y")
+FECHA_HOY = datetime.now(ZoneInfo("America/Havana")).strftime("%d/%m/%Y")
 
 
 def cargar_json(path, default):
@@ -182,7 +183,7 @@ def generar_cv_es(datos, apps, opensource):
     pdf.ln(5)
 
     add_seccion(pdf, "Perfil")
-    add_texto(pdf, "Desarrollador Android autodidacta, actualmente cursando el último año de Ingeniería Informática. Construyo aplicaciones móviles con Kotlin y Jetpack Compose, con experiencia en publicación, mantenimiento y automatización de despliegues.")
+    add_texto(pdf, "Estudiante de último año de Ingeniería Informática y desarrollador Android en Cuba. Construyo aplicaciones móviles con Kotlin y Jetpack Compose, con experiencia en publicación, mantenimiento y automatización de despliegues.")
 
     if apps:
         add_seccion(pdf, "Proyectos destacados")
