@@ -1,0 +1,46 @@
+name: Sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**/*.html'
+      - 'scripts/generate_sitemap.py'
+      - '.github/workflows/sitemap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sitemap
+  cancel-in-progress: false
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generar mapa del sitio
+        run: python3 scripts/generate_sitemap.py
+
+      - name: Guardar si cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: actualizar mapa del sitio"
+          git pull --rebase origin main
+          git push
+          # El push del bot puede no publicar la web: se pide la publicación
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::No se pudo pedir la publicación de Pages"

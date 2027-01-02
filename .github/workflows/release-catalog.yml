@@ -33,11 +33,11 @@ jobs:
         env:
           BEFORE_SHA: ${{ github.event.before }}
         run: |
-          # Revisar todos los commits del push, no solo el último.
-          # En ejecuciones manuales no hay commit anterior: se usa HEAD~1.
-          $base = 'HEAD~1'
+          # Obtener archivos cambiados en todos los commits del envío.
+          # Si no hay commit anterior válido (ejecución manual o push forzado), se usa HEAD~1.
+          $base = "HEAD~1"
           if ($env:BEFORE_SHA -and $env:BEFORE_SHA -notmatch '^0+$') {
-            git cat-file -e "$env:BEFORE_SHA^{commit}" 2>$null
+            git cat-file -e "$($env:BEFORE_SHA)^{commit}" 2>$null
             if ($LASTEXITCODE -eq 0) { $base = $env:BEFORE_SHA }
           }
           Write-Host "Comparando desde: $base"
@@ -93,13 +93,10 @@ jobs:
               continue
             }
 
-            # Release anterior de esta app, sin contar el que se va a crear
+            # Obtener tag anterior (si existe) para sacar los commits entre versiones
             $prevTag = $null
             try {
-              $prevTag = gh release list --limit 100 --json tagName 2>$null |
-                ConvertFrom-Json |
-                Where-Object { $_.tagName.StartsWith("${appId}_v") -and $_.tagName -ne $tag } |
-                Select-Object -First 1 -ExpandProperty tagName
+              $prevTag = gh release list --limit 100 --json tagName --jq ".[] | select(.tagName | startswith(`"$appId`_v`")) | .tagName" 2>$null | Where-Object { $_ -ne $tag } | Select-Object -First 1
             } catch { }
             if ($prevTag) {
               Write-Host "Tag anterior: $prevTag"
@@ -107,10 +104,14 @@ jobs:
               Write-Host "No hay tag anterior para esta app."
             }
 
-            # Commits de esta app desde el release anterior hasta ahora.
-            # El tag nuevo todavía no existe, por eso el rango termina en HEAD.
-            $commitRange = if ($prevTag) { "$prevTag..HEAD" } else { "HEAD" }
-            $commits = git log --pretty=format:"%s" $commitRange -- $appDir 2>$null
+            # Commits de esta app desde la versión anterior hasta el commit actual.
+            # La etiqueta nueva todavía no existe, por eso el rango termina en HEAD.
+            $commitRange = "HEAD"
+            if ($prevTag) {
+              git rev-parse -q --verify "refs/tags/$prevTag" 2>$null | Out-Null
+              if ($LASTEXITCODE -eq 0) { $commitRange = "$prevTag..HEAD" }
+            }
+            $commits = git log --pretty=format:"%s" $commitRange -- $appDir
             $commitText = ($commits -join "`n").Trim()
 
             if ([string]::IsNullOrWhiteSpace($commitText)) {
@@ -118,23 +119,22 @@ jobs:
             }
 
             # Construir prompt para Gemini
-            # Lineas unidas: un here-string sin sangria rompe el formato YAML
-            $prompt = @(
-              "Eres un asistente que escribe notas de release profesionales para una aplicación Android llamada `"$appName`"."
-              ""
-              "A continuación se muestran los mensajes de commit (en bruto) entre la versión anterior y la nueva versión ${version}:"
-              ""
-              "$commitText"
-              ""
-              "Tu tarea:"
-              "1. Reescribe estos mensajes en notas de release limpias, profesionales y bien redactadas, en español."
-              "2. Agrupa los cambios por tipo: `"Nuevas funcionalidades`", `"Correcciones`" y `"Mejoras`"."
-              "3. No inventes características que no estén en los commits."
-              "4. Si un commit es ambiguo o no aporta información, omítelo."
-              "5. El resultado debe ser un texto en Markdown, listo para pegar en GitHub Releases."
-              ""
-              "Notas de release:"
-            ) -join "`n"
+            $prompt = @"
+          Eres un asistente que escribe notas de release profesionales para una aplicación Android llamada "$appName".
+
+          A continuación se muestran los mensajes de commit (en bruto) entre la versión anterior y la nueva versión $version:
+
+          $commitText
+
+          Tu tarea:
+          1. Reescribe estos mensajes en notas de release limpias, profesionales y bien redactadas, en español.
+          2. Agrupa los cambios por tipo: "Nuevas funcionalidades", "Correcciones" y "Mejoras".
+          3. No inventes características que no estén en los commits.
+          4. Si un commit es ambiguo o no aporta información, omítelo.
+          5. El resultado debe ser un texto en Markdown, listo para pegar en GitHub Releases.
+
+          Notas de release:
+          "@
 
             # Llamar a Gemini 3.8 Flash
             $notes = "Release automático de $appName versión $version"
@@ -210,8 +210,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          # Historial completo: la fecha de cada app sale de sus commits
-          fetch-depth: 0
 
       - name: Install powershell-yaml
         shell: pwsh
